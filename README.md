@@ -1,59 +1,107 @@
-# UserOrdersNgrx
+# 🛒 User Orders — Angular 20 + NgRx + Angular Material
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.0.2.
+An interview-ready Angular project built with **best practices of Angular 20 and NgRx 18+**.  
+It demonstrates state management, CRUD operations, persistence, selectors, and UI with Angular Material.
 
-## Development server
+---
 
-To start a local development server, run:
+## ✨ Features
 
-```bash
-ng serve
-```
+- **Angular 20** with **standalone components** (no `NgModule`).
+- **NgRx Store + Entity + Effects**
+  - Users slice (Entity adapter, CRUD, selection).
+  - Orders slice (Entity adapter).
+  - Derived selectors:
+    - selected user
+    - selected user’s orders
+    - `{ userName, totalOrdersAmount }`
+  - Proper **request cancellation** with `switchMap`.
+- **Persistence**  
+  State is persisted in `localStorage` via a custom persistence effect.
+- **Angular Material** for UI:
+  - Chips for users list.
+  - Forms for add/update user.
+  - Buttons & icons for clear, delete, add order.
+- **Mocks** (no backend required):
+  - `src/assets/mocks/users.json`
+  - `src/assets/mocks/orders.json`
+- **Environment config**:
+  ```ts
+  export const environment = {
+    production: false,
+    usersUrl: "assets/mocks/users.json",
+    ordersUrl: "assets/mocks/orders.json",
+  };
+  ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+📂 Project Structure
+src/app/
+users/
+components/
+user-orders/ # Manage existing users & orders
+add-user/ # Form to create new user
+user-name/ # Display selected user name
+user-total/ # Display total order amount
+store/
+users.actions.ts
+users.reducer.ts
+users.selectors.ts
+orders.reducer.ts
+persist-subscribe.effects.ts
+persistence.service.ts
+user.service.ts # Loads mocks via HttpClient
+assets/mocks/
+users.json
+orders.json
+environments/
+environment.ts
 
-## Code scaffolding
+🚀 Getting Started
+Prerequisites
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Node.js 18+
 
-```bash
-ng generate component component-name
-```
+npm 9+
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Install dependencies
+npm install
 
-```bash
-ng generate --help
-```
+Run development server
+npm start
 
-## Building
+# App runs at http://localhost:4200
 
-To build the project run:
+Build for production
+npm run build
 
-```bash
-ng build
-```
+🧭 How It Works
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Users are loaded from assets/mocks/users.json via UserService and stored in NgRx Entity.
 
-## Running unit tests
+Orders are loaded similarly.
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+The user can:
 
-```bash
-ng test
-```
+Select a user (chip click).
 
-## Running end-to-end tests
+Rename selected user.
 
-For end-to-end (e2e) testing, run:
+Remove selected user.
 
-```bash
-ng e2e
-```
+Add a new user (via form).
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Add orders (+25) to selected user.
 
-## Additional Resources
+Selectors calculate user details and total order amount.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Persistence effect writes the store slice into localStorage and reloads on refresh, so changes survive page reloads.
+
+🧩 Tech Stack
+
+Angular 20
+
+NgRx 18
+
+Angular Material
+
+RxJS
