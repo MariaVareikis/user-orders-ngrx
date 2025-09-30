@@ -1,0 +1,81 @@
+<mat-card class="panel">
+    <mat-card-header>
+        <mat-card-title>Users</mat-card-title>
+        <mat-card-subtitle>Select a user and manage orders</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+
+        @if (users$ | async; as users) {
+        <mat-chip-listbox>
+            @for (u of users; track u.id) {
+            <mat-chip-option (click)="pick(u.id)" [selected]="(selectedId$ | async) === u.id" selectable="true">
+                {{ u.name }} (#{{ u.id }})
+            </mat-chip-option>
+            }
+        </mat-chip-listbox>
+        } @else {
+        <div>Loading users…</div>
+        }
+
+        <div class="row">
+            <button mat-stroked-button color="primary" (click)="pick(null)">
+                <mat-icon>close</mat-icon>
+                Clear selection
+            </button>
+        </div>
+
+        <mat-divider class="g"></mat-divider>
+
+        @if (selectedId$ | async; as sid) {
+        <div class="edit-row">
+            <mat-form-field appearance="outline" class="name-field">
+                <mat-label>New name</mat-label>
+                <input matInput [formControl]="nameCtrl" placeholder="Enter new name" />
+                <mat-hint matHintAlign="end">{{ nameCtrl.value.length}}/50</mat-hint>
+
+                @if (nameCtrl.hasError('required')) {
+                <mat-error>Required</mat-error>
+                }
+                @if (nameCtrl.hasError('maxlength')) {
+                <mat-error>Max 50</mat-error>
+                }
+            </mat-form-field>
+
+            <button mat-raised-button color="primary" (click)="saveName(sid)"
+                [disabled]="nameCtrl.invalid || !nameCtrl.value.trim()">
+                <mat-icon>save</mat-icon>
+                Save
+            </button>
+        </div>
+
+        <div class="row">
+            <button mat-stroked-button color="accent" (click)="addOrderForSelected(sid)">
+                <mat-icon>add_shopping_cart</mat-icon>
+                Add order +25
+            </button>
+            <span class="spacer"></span>
+            <button mat-stroked-button color="warn" (click)="removeSelected(sid)">
+                <mat-icon>delete</mat-icon>
+                Remove user
+            </button>
+        </div>
+        }
+
+    </mat-card-content>
+</mat-card>
+
+<mat-card class="panel">
+    <mat-card-header>
+        <mat-card-title>Create user</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+        <app-add-user></app-add-user>
+    </mat-card-content>
+</mat-card>
+
+<mat-card class="panel">
+    <mat-card-content>
+        <app-user-name></app-user-name>
+        <app-user-total></app-user-total>
+    </mat-card-content>
+</mat-card>

@@ -1,0 +1,19 @@
+<form [formGroup]="form" (ngSubmit)="addUser()" class="add-form">
+    <mat-form-field appearance="outline" class="name-field">
+        <mat-label>User name</mat-label>
+        <input matInput formControlName="name" placeholder="Enter user name" />
+        <mat-hint matHintAlign="end">{{ nameCtrl.value.length}}/50</mat-hint>
+
+        @if (nameCtrl.hasError('required') && (nameCtrl.touched || nameCtrl.dirty )) {
+        <mat-error>Required</mat-error>
+        }
+        @if (nameCtrl.hasError('maxlength') && (nameCtrl.touched || nameCtrl.dirty)) {
+        <mat-error>Max 50</mat-error>
+        }
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid || !nameCtrl.value.trim()">
+        <mat-icon>person_add</mat-icon>
+        Add user
+    </button>
+</form>
